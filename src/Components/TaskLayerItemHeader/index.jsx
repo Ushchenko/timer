@@ -143,7 +143,7 @@ export const TaskLayerItemHeader = ({
         }}
         value={inputValue}
         inputStyleProps={{
-          color: "#000",
+          color: "var(--text-main-color)",
           width: 125,
           height: 48,
           paddingRight: 90,

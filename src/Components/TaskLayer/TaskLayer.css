@@ -4,10 +4,14 @@
   box-sizing: border-box;
   background: linear-gradient(108.3deg, #fff8f9 7.99%, #f4f7fc 98.21%);
   overflow: auto;
-  min-height: 500px;
+  min-height: 700px;
   max-height: 700px;
   min-width: 100%;
   user-select: none;
+}
+
+[data-theme="dark"] .task__layer {
+  background: linear-gradient(108.3deg, var(--surface-1) 8%, var(--surface-2) 98%);
 }
 
 .layer-droppable {

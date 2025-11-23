@@ -24,8 +24,17 @@
   transition: 0.15s;
 }
 
+[data-theme="dark"] .action-input {
+  background-color: var(--muted-bg);
+  color: var(--text-main-color);
+}
+
 .action-input:focus {
   background: white;
+}
+
+[data-theme="dark"] .action-input:focus {
+  background: var(--surface-1);
 }
 
 .action-btn {

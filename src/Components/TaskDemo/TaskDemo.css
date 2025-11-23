@@ -38,6 +38,10 @@
   max-height: 900;
 }
 
+[data-theme="dark"] .task__layer {
+  background: linear-gradient(108.3deg, var(--surface-1) 8%, var(--surface-2) 98%);
+}
+
 .layer-droppable {
   display: inline-flex;
   flex-direction: row;

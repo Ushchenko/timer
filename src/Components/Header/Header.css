@@ -1,7 +1,7 @@
 .header {
   box-sizing: border-box;
   width: 100%;
-  color: #000;
+  color: var(--text-main-color);
   position: fixed;
   top: 0;
   transition: 0.15s;
@@ -9,8 +9,8 @@
 }
 
 .header.scrolled {
-  background: #fffc;
-  backdrop-filter: blur(16px);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
 }
 
 .header .header__main {
@@ -90,10 +90,10 @@
 }
 
 .nav__dropdown {
-  background: #fff;
+  background: var(--nav-dropdown-bg);
   border-radius: 8px;
-  box-shadow: 0 0 35px #0003;
-  color: #020202;
+  box-shadow: var(--box-main-shadow);
+  color: var(--text-main-color);
   left: 50%;
   margin-top: 9px;
   opacity: 0;
@@ -116,13 +116,13 @@
   border-top-style: solid;
   border-top-width: 0;
   bottom: 100%;
-  color: #fff;
   content: "";
   height: 0;
   left: 50%;
   margin-left: -9px;
   position: absolute;
   width: 0;
+  border-bottom-color: var(--nav-dropdown-bg);
 }
 
 .header .header__right {
@@ -138,9 +138,9 @@
 
 .btn.-login {
   color: var(--text-main-color);
-  background: #ffffff;
+  background: var(--surface-1);
   transition: 0.16s ease-out;
-  box-shadow: 0px 1px 4px #0000001c;
+  box-shadow: var(--box-main-shadow);
 }
 
 .btn.-login:hover {
@@ -155,4 +155,15 @@
 
 .btn.-signup:hover {
   background: var(--text-hover-color);
+}
+
+.btn.theme-toggle {
+  background: transparent;
+  color: var(--text-main-color);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

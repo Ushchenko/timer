@@ -7,6 +7,10 @@
   flex-grow: 1;
 }
 
+[data-theme="dark"] .task__layer-task-header {
+  background: var(--surface-1);
+}
+
 .task-header {
   position: relative;
   display: flex;
@@ -40,11 +44,28 @@
   background: #6e6e6ecc;
 }
 
+[data-theme="dark"] .task-header-popup-button.-active {
+  background: var(--muted-bg-strong);
+}
+
 .task-header-popup-button.-active:hover {
   background: #6e6e6ecc;
+}
+
+[data-theme="dark"] .task-header-popup-button.-active:hover {
+  background: var(--muted-bg-strong);
 }
 
 .task-header-popup-button:hover {
   cursor: pointer;
   background: #9999996e;
+}
+
+[data-theme="dark"] .task-header-popup-button:hover {
+  background: var(--muted-bg);
+}
+
+.w-color-block {
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
 }
