@@ -1,24 +1,31 @@
 .task__layer-task {
   box-shadow: 0px 0px 3px 1px var(--box-shadow-color);
   border-radius: 5px;
+  max-width: 252px;
 }
 
 .task__layer-task-header {
   position: relative;
   background: #fffffff6;
-  max-width: 255px;
   padding: 10px 10px 0px;
   border-radius: 5px 5px 0px 0px;
   flex-grow: 1;
 }
 
+[data-theme="dark"] .task__layer-task-header {
+  background: var(--surface-1);
+}
+
 .task__main {
   position: relative;
-  background: #fffffff6;
-  max-width: 255px;
+  background: var(--surface-2);
   padding: 10px 10px 20px;
   border-radius: 0px 0px 5px 5px;
   flex-grow: 0;
+}
+
+[data-theme="dark"] .task__main {
+  background: var(--surface-2);
 }
 
 .task-line {
@@ -37,6 +44,10 @@
   z-index: 100;
   margin-top: 6px;
   background: #ffffff;
+}
+
+[data-theme="dark"] .task-color__picker {
+  background: var(--surface-1);
 }
 
 /* ==== Task header ==== */

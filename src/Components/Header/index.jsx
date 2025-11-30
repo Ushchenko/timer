@@ -4,6 +4,13 @@ import { Link } from "react-router-dom";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("theme") || "light";
+    } catch (e) {
+      return "light";
+    }
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +25,20 @@ export const Header = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    try {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   return (
     <>
@@ -59,7 +80,7 @@ export const Header = () => {
                       </svg>
                     </Link>
                     {/* //TODO: Dropup window for nav */}
-                    <div className="nav__dropdown" role="menu"></div>
+                    <div className="nav__dropdown" role="menu">Work in progress...</div>
                   </li>
                   <li className="menu__item">
                     <Link to={"#"} role="menuitem">
@@ -75,7 +96,7 @@ export const Header = () => {
                       </svg>
                     </Link>
                     {/* //TODO: Dropup window for nav */}
-                    <div className="nav__dropdown" role="menu"></div>
+                    <div className="nav__dropdown" role="menu">Work in progress...</div>
                   </li>
                   <li className="menu__item">
                     <Link to={""}>Docs</Link>
@@ -88,6 +109,13 @@ export const Header = () => {
             </div>
           </div>
           <div className="header__right">
+            <button
+              className="btn theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
+            </button>
             <button className="btn -login">Log in</button>
             <button className="btn -signup">Sign up</button>
           </div>

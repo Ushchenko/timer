@@ -1,6 +1,6 @@
 import "./TaskPopupMenu.css";
-import { useContext, useEffect, useState } from "react";
-import { TaskLayerDeleteItemContext } from "../../Context";
+import { useContext, useState } from "react";
+import { TaskLayerDeleteItemContext } from "../../../Context";
 import CloseIcon from "@mui/icons-material/Close";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 
@@ -41,7 +41,7 @@ const SortPopup = ({ sortTasks }) => {
 
 export const TaskPopupMenu = ({ layerId, CallbacksList }) => {
   const [isSortPopupOpen, setIsSortPopupOpen] = useState(false);
-  const [sortPopurAnimate, enableSortPopupAnimate] = useAutoAnimate();
+  const [sortPopurAnimate] = useAutoAnimate();
 
   const { deleteLayer } = useContext(TaskLayerDeleteItemContext);
   const { activateColorPicker, closePopupMenu, sortTasks } = CallbacksList;
@@ -82,14 +82,14 @@ export const TaskPopupMenu = ({ layerId, CallbacksList }) => {
         </li>
         <li className="popup-list__item">
           <div>
-            <span>hello</span>
+            <span>Open full task</span>
           </div>
         </li>
-        <li className="popup-list__item">
+        {/* <li className="popup-list__item">
           <div>
-            <span>hello</span>
+            <span></span>
           </div>
-        </li>
+        </li> */}
       </ul>
     </div>
   );

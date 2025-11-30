@@ -1,4 +1,5 @@
 .element__inner {
+  position: relative;
   max-width: 100%;
   padding: 10px 15px;
   align-items: center;
@@ -8,6 +9,12 @@
   border-radius: 5px;
   background: #ffffffa1;
   transition: border-color 0.15s ease-in-out;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+[data-theme="dark"] .element__inner {
+  background: var(--surface-1);
 }
 
 .inner__wrapper {
@@ -18,6 +25,12 @@
 .element__inner:hover {
   border-color: #6d6d6d;
   box-shadow: 0px;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .element__inner:hover {
+  border-color: var(--muted-color);
+  box-shadow: none;
 }
 
 .checkbox {
@@ -75,6 +88,11 @@
   margin-left: auto;
   transition: 0.16s ease-out;
   user-select: none;
+}
+
+[data-theme="dark"] .element-btn {
+  background: var(--surface-2);
+  border-color: var(--muted-color);
 }
 
 .element-btn > svg {

@@ -3,7 +3,7 @@ import { InputStyle } from "../InputStyle";
 import Block from "@uiw/react-color-block";
 import { useContext, useEffect, useRef, useState } from "react";
 import { TaskContext } from "../../Context";
-import { TaskPopupMenu } from "../TaskPopupMenu";
+import { TaskPopupMenu } from "../Popups/TaskPopupMenu";
 
 export const TaskLayerItemHeader = ({
   layerId,
@@ -16,7 +16,7 @@ export const TaskLayerItemHeader = ({
   const pickerRef = useRef(null);
 
   const [inputValue, setInputValue] = useState("");
-  const [lineColor, setLineColor] = useState(`#fff`);
+  const [lineColor, setLineColor] = useState(`var(--surface-1)`);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
   const [isColoPickerVisible, setIsColoPickerVisible] = useState(false);
 
@@ -143,7 +143,7 @@ export const TaskLayerItemHeader = ({
         }}
         value={inputValue}
         inputStyleProps={{
-          color: "#000",
+          color: "var(--text-main-color)",
           width: 125,
           height: 48,
           paddingRight: 90,

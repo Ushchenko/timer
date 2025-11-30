@@ -16,7 +16,16 @@
   transition: border-color 0.15s ease-in-out;
 }
 
+[data-theme="dark"] .add-btn {
+  background: var(--surface-1);
+}
+
 .add-btn:hover {
   border-color: #6d6d6d;
   box-shadow: 0px;
+}
+
+[data-theme="dark"] .add-btn:hover {
+  border-color: var(--muted-color);
+  box-shadow: none;
 }

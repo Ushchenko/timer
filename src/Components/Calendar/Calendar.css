@@ -12,6 +12,10 @@ button {
   color: white;
 }
 
+[data-theme="dark"] button {
+  color: var(--text-main-color);
+}
+
 button:hover {
   cursor: pointer;
 }
@@ -38,6 +42,10 @@ button:hover {
   margin: 0;
 }
 
+[data-theme="dark"] .calendar__scene {
+  background: var(--surface-2);
+}
+
 .scene__month {
   background: #99bdbf;
   padding: 3em 0em;
@@ -46,6 +54,10 @@ button:hover {
   justify-content: space-evenly;
   align-items: center;
   border-bottom: 1px solid;
+}
+
+[data-theme="dark"] .scene__month {
+  background: var(--btn-primary-color);
 }
 
 .month__text {
@@ -78,6 +90,11 @@ button:hover {
   background-blend-mode: hard-light;
 }
 
+[data-theme="dark"] .scene__weekdays {
+  color: var(--text-button-color);
+  background: var(--surface-2);
+}
+
 .scene__days {
   display: grid;
   font-weight: 900;
@@ -102,12 +119,26 @@ button:hover {
   border: 1px solid black;
 }
 
+[data-theme="dark"] .days--number:hover {
+  border: 1px solid var(--muted-color);
+}
+
 .--prev,
 .--next {
   color: rgb(57 57 57 / 30%);
 }
 
+[data-theme="dark"] .--prev,
+[data-theme="dark"] .--next {
+  color: var(--muted-color);
+}
+
 .--cur {
   color: rgb(203 54 54 / 96%);
   border: 1px;
+}
+
+[data-theme="dark"] .--cur {
+  color: var(--text-hover-color);
+  border: 1px solid var(--muted-color);
 }
