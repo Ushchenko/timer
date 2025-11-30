@@ -1,9 +1,17 @@
-import { useState } from "react";
+import "./TaskDemo.css";
 import { TaskContext } from "../../Context";
 import { TaskLayer } from "../TaskLayer";
+import { useTasks } from "../../Utils/useTask";
 
 export const TaskDemo = () => {
-  const [tasksLayer, setTasksLayer] = useState([
+  const {
+    tasksLayer,
+    setTasksLayer,
+    handleSetTaskIsChecked,
+    handleCreateTaskLayer,
+    handleSort,
+    handleUpdateTaskText,
+  } = useTasks([
     {
       id: 1,
       title: "asdasasdasasdasasdasasdasasdasasdasasdasasd",
@@ -59,58 +67,6 @@ export const TaskDemo = () => {
       ],
     },
   ]);
-
-  const handleSetTaskIsChecked = (layerId, taskId) => {
-    const newLayer = tasksLayer.find((layer) => layer.id === layerId);
-    const newTask = newLayer.tasks.find((task) => task.id === taskId);
-    newTask.isChecked = !newTask.isChecked;
-  };
-
-  const handleCreateTaskLayer = (task) => {
-    console.log(task);
-    const newTask = { id: Date.now(), title: task.title, tasks: [] };
-    const newLayers = [...tasksLayer, newTask];
-    setTasksLayer(newLayers);
-  };
-
-  const handleUpdateTaskText = (layerId, taskId, newText) => {
-    setTasksLayer((prev) =>
-      prev.map((layer) =>
-        layer.id === layerId
-          ? {
-              ...layer,
-              tasks: layer.tasks.map((t) =>
-                t.id === taskId ? { ...t, text: newText } : t
-              ),
-            }
-          : layer
-      )
-    );
-  };
-
-  const sortMethods = {
-    checked: (a, b) => Number(b.isChecked) - Number(a.isChecked),
-    title: (a, b) => a.text.localeCompare(b.text),
-    dateCreated: (a, b) => a.id - b.id,
-  };
-
-  const handleSort = (sortType, id) => {
-    const compareFn = sortMethods[sortType];
-    sortTasks(id, compareFn);
-  };
-
-  const sortTasks = (id, compareFn) => {
-    setTasksLayer((prevLayers) =>
-      prevLayers.map((layer) => {
-        if (layer.id !== id) return layer;
-
-        return {
-          ...layer,
-          tasks: [...layer.tasks].sort(compareFn),
-        };
-      })
-    );
-  };
 
   const TaskContextValue = {
     handleSetTaskIsChecked: handleSetTaskIsChecked,

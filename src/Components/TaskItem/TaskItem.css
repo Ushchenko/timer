@@ -1,4 +1,5 @@
 .element__inner {
+  position: relative;
   max-width: 100%;
   padding: 10px 15px;
   align-items: center;
@@ -8,6 +9,8 @@
   border-radius: 5px;
   background: #ffffffa1;
   transition: border-color 0.15s ease-in-out;
+  white-space: normal;
+  word-wrap: break-word;
 }
 
 [data-theme="dark"] .element__inner {
@@ -22,6 +25,7 @@
 .element__inner:hover {
   border-color: #6d6d6d;
   box-shadow: 0px;
+  cursor: pointer;
 }
 
 [data-theme="dark"] .element__inner:hover {

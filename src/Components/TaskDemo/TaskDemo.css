@@ -1,3 +1,14 @@
+.task__demo {
+  justify-content: center;
+  max-width: 1280px;
+  margin: auto;
+  padding-top: 36px;
+}
+
+.task__wrapper {
+  max-width: 1280px;
+}
+
 .task__nav {
   margin: auto;
   max-width: 1118px;
@@ -25,21 +36,8 @@
   cursor: pointer;
 }
 
-.nav__btn:hover ~ button{
+.nav__btn:hover ~ button {
   color: var(--text-hover-color);
-}
-
-.task__layer {
-  border-radius: 5px;
-  overflow: scroll;
-  box-sizing: border-box;
-  background: linear-gradient(108.3deg, #fff8f9 7.99%, #f4f7fc 98.21%);
-  min-height: 600px;
-  max-height: 900;
-}
-
-[data-theme="dark"] .task__layer {
-  background: linear-gradient(108.3deg, var(--surface-1) 8%, var(--surface-2) 98%);
 }
 
 .layer-droppable {

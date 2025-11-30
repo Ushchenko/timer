@@ -1,0 +1,38 @@
+.full-task-page__overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000073;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 0;
+  z-index: 100;
+}
+
+.full-task__wrapper {
+  min-width: 900px;
+  flex-direction: column;
+  background: var(--surface-1);
+  border-radius: 5px;
+  display: flex;
+  z-index: 101;
+  margin: auto;
+  user-select: text;
+}
+
+.ftask-nav__list {
+  width: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 24px;
+  padding: 25px;
+}
+
+.ftask-list__item:last-child {
+  margin-left: 60%;
+}
+
+.actions__btn.-close.-ftask {
+  font-size: 20px;
+}

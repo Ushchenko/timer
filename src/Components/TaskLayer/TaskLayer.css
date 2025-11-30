@@ -11,7 +11,11 @@
 }
 
 [data-theme="dark"] .task__layer {
-  background: linear-gradient(108.3deg, var(--surface-1) 8%, var(--surface-2) 98%);
+  background: linear-gradient(
+    108.3deg,
+    var(--surface-1) 8%,
+    var(--surface-2) 98%
+  );
 }
 
 .layer-droppable {
@@ -22,4 +26,53 @@
   display: flex;
   height: fit-content;
   margin: 25px;
+}
+
+.task__layer {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.16) rgba(0,0,0,0.04);
+}
+
+.task__layer::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+}
+
+.task__layer::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.03);
+  border-radius: 12px;
+}
+
+.task__layer::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.16);
+  border-radius: 10px;
+  border: 3px solid rgba(0,0,0,0.03);
+  background-clip: padding-box;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.task__layer::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.26);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .task__layer {
+  scrollbar-color: rgba(255,255,255,0.14) rgba(255,255,255,0.02);
+}
+
+[data-theme="dark"] .task__layer::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.02);
+}
+
+[data-theme="dark"] .task__layer::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.14);
+  border: 3px solid rgba(255,255,255,0.02);
+}
+
+[data-theme="dark"] .task__layer::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+.task__layer:focus-visible::-webkit-scrollbar-thumb {
+  outline: 2px solid var(--btn-primary-color);
 }

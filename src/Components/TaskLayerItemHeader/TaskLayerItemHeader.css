@@ -68,4 +68,5 @@
 .w-color-block {
   border-top-left-radius: 0px !important;
   border-top-right-radius: 0px !important;
+  background: var(--surface-1) !important;
 }

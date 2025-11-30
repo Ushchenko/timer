@@ -56,7 +56,7 @@ export const AddTaskLayer = () => {
             }}
             value={inputValue}
             inputStyleProps={{
-              color: "#000",
+              color: "var(--text-main-color)",
               width: 120,
               height: 48,
               paddingRight: 110,
